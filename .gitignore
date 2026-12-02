@@ -1,0 +1,7 @@
+.env
+bin/
+*.exe
+.heroku-bot-key-store
+.heroku-bot-repos
+.heroku-bot-github-token-store
+.heroku-bot-revisions

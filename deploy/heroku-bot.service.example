@@ -1,0 +1,17 @@
+[Unit]
+Description=Heroku Controller Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=heroku-bot
+Group=heroku-bot
+WorkingDirectory=/opt/heroku-bot
+EnvironmentFile=/etc/heroku-bot.env
+ExecStart=/opt/heroku-bot/bin/bot
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

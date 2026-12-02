@@ -1,0 +1,27 @@
+{
+  "name": "Heroku Controller Bot",
+  "description": "Control Heroku apps from Telegram.",
+  "repository": "https://github.com/tijju744-cpu/heroku-bot",
+  "keywords": ["go", "telegram", "heroku"],
+  "stack": "heroku-24",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Telegram bot token from @BotFather.",
+      "required": true
+    },
+    "ALLOWED_USER_IDS": {
+      "description": "Comma-separated Telegram user IDs allowed to use the bot.",
+      "required": true
+    },
+    "BOT_APP_NAME": {
+      "description": "The name of this Heroku bot app. Used for durable encrypted key storage.",
+      "required": false
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}

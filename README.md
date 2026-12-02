@@ -3,6 +3,15 @@
 Control your Heroku apps from Telegram: login, app listing, restart, logs, dynos, scaling, config variables, and maintenance mode.
 Uses only the Go standard library, with no external dependencies.
 
+<p align="left">
+  <a href="https://dashboard.heroku.com/new?template=https://github.com/tijju744-cpu/heroku-bot">
+    <img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku">
+  </a>
+</p>
+
+Click **Deploy to Heroku**, enter your Telegram bot token and Telegram user ID, then deploy the app.
+After deployment, scale the `worker` process to `1` if it is not started automatically.
+
 ## Repo tree
 
 ```

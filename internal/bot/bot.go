@@ -194,6 +194,10 @@ func (b *Bot) showMenu(ctx context.Context, chatID int64, messageID int, text st
 		}
 	}
 
+	b.sendNewMenu(ctx, chatID, text, markup)
+}
+
+func (b *Bot) sendNewMenu(ctx context.Context, chatID int64, text string, markup *telegram.InlineKeyboardMarkup) {
 	newMessageID, err := b.tg.SendMessageWithID(ctx, chatID, truncateTail(text, 4000), markup)
 	if err != nil {
 		log.Printf("send menu: %v", err)
@@ -992,7 +996,7 @@ func (b *Bot) handleMessage(ctx context.Context, m *telegram.Message) {
 
 	switch cmd {
 	case "start":
-		b.showMenu(ctx, chat, 0, homeText, homeMenu())
+		b.sendNewMenu(ctx, chat, homeText, homeMenu())
 
 	case "help":
 		b.showMenu(ctx, chat, 0, helpText, helpMenu())
